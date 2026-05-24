@@ -46,17 +46,17 @@ def seed_database():
     )
     print("Strategy Knowledge Base seeded successfully.")
     
-    def retrieve_strategy(risk_tier: str, horizon: int) -> str:
-        # Queries ChromaDB for most relevant strategy based on risk
-        query_text = f"Find a strategy for {risk_tier} risk tolerance and a {horizon} year time horizon."
-        
-        results = collection.query(
-            query_texts=[query_text],
-            n_results=1
-        )
-        
-        if results['documents'] and results['documents'][0]:
-            return results['documents'][0][0]
-        return "No matching strategy found."
+def retrieve_strategy(risk_tier: str, horizon: int) -> str:
+    # Queries ChromaDB for most relevant strategy based on risk
+    query_text = f"Find a strategy for {risk_tier} risk tolerance and a {horizon} year time horizon."
     
-    seed_database()
+    results = collection.query(
+        query_texts=[query_text],
+        n_results=1
+    )
+    
+    if results['documents'] and results['documents'][0]:
+        return results['documents'][0][0]
+    return "No matching strategy found."
+
+seed_database()

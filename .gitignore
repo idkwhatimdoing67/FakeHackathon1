@@ -1,0 +1,14 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache files (generated automatically, no need to save)
+__pycache__/
+*.pyc
+
+# Local Database (Our script auto-seeds this, so we don't need to upload the heavy vectors)
+data/chromadb_store/
+
+# Environment variables (Just in case you add an .env file later for API keys)
+.env
